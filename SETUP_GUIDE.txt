@@ -1,0 +1,192 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    SMART PARKING SYSTEM - SETUP GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 FILES YOU RECEIVED:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. index.php              → Login page
+2. dashboard.php          → Main parking dashboard
+3. logout.php             → Logout handler
+4. api.php                → API for ESP8266 communication
+5. slots.ini              → Parking slots data file
+6. css/style.css          → Stylesheet
+7. js/index.js            → JavaScript functions
+8. SETUP_GUIDE.txt        → This file
+
+
+🚀 INSTALLATION STEPS:
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Create Folder Structure
+────────────────────────────────
+
+Navigate to: C:\xampp\htdocs\parking\
+
+The folder already exists (you created it), now you need to add:
+
+    parking/
+    ├── index.php                    (Login page)
+    ├── dashboard.php                (Main dashboard)
+    ├── logout.php                   (Logout handler)
+    ├── api.php                      (ESP8266 API)
+    ├── slots.ini                    (Data file)
+    ├── css/
+    │   └── style.css                (Styling)
+    └── js/
+        └── index.js                 (JavaScript)
+
+
+STEP 2: Copy Files
+─────────────────
+
+For each file provided:
+
+1. Open the file
+2. Copy all content
+3. Create the file in the folder:
+   - index.php → C:\xampp\htdocs\parking\index.php
+   - dashboard.php → C:\xampp\htdocs\parking\dashboard.php
+   - logout.php → C:\xampp\htdocs\parking\logout.php
+   - api.php → C:\xampp\htdocs\parking\api.php
+   - slots.ini → C:\xampp\htdocs\parking\slots.ini
+   - style.css → C:\xampp\htdocs\parking\css\style.css
+   - index.js → C:\xampp\htdocs\parking\js\index.js
+
+4. Paste the content
+5. Save the file
+
+
+STEP 3: Test Locally
+────────────────────
+
+1. Make sure XAMPP Apache is running
+2. Open browser: http://localhost/parking/
+3. Login with:
+   - Username: admin
+   - Password: admin123
+
+
+📱 HOW TO USE:
+═══════════════════════════════════════════════════════════════════════════════
+
+LOGIN PAGE (index.php):
+    - Shows login form
+    - Demo credentials: admin / admin123
+    - Redirects to dashboard after login
+
+DASHBOARD (dashboard.php):
+    - Shows statistics: Total slots, Occupied, Available, Occupancy %
+    - Visual grid of all parking slots
+    - Green = Empty slot
+    - Yellow = Occupied slot
+    - Auto-refreshes every 3 seconds
+
+API ENDPOINT (api.php):
+    - Used by ESP8266 to update slots
+    - Example URL for ESP8266:
+      http://your-laptop-ip/parking/api.php?action=update_slot&slot_id=1&status=occupied&vehicle_id=ABC-123
+
+
+🔌 CONNECTING ESP8266:
+═══════════════════════════════════════════════════════════════════════════════
+
+The ESP8266 will send HTTP requests to update slot status.
+
+EXAMPLE REQUEST (from ESP8266):
+    GET http://192.168.x.x/parking/api.php?action=update_slot&slot_id=1&status=occupied&vehicle_id=ABC-123
+
+PARAMETERS:
+    - action: "update_slot" (always)
+    - slot_id: Parking slot number (1-10)
+    - status: "occupied" or "empty"
+    - vehicle_id: License plate or car ID
+
+
+💾 DATA STORAGE:
+═══════════════════════════════════════════════════════════════════════════════
+
+All parking data is stored in: C:\xampp\htdocs\parking\slots.ini
+
+Format:
+    [slot_1]
+    number = "1"
+    status = "empty"
+    vehicle_id = ""
+    entry_time = ""
+    price_per_hour = "50"
+
+You can manually edit this file to change slot status.
+
+
+🌍 DEPLOYING TO FREE HOSTING:
+═══════════════════════════════════════════════════════════════════════════════
+
+When ready to go online:
+
+1. Go to: https://www.infinityfree.net
+2. Create free account
+3. Upload all parking/ files via FTP
+4. Get your free domain
+5. Update ESP8266 code with your domain
+
+Updated ESP8266 code:
+    const char* serverAddress = "yourdomain.infinityfree.net";
+
+
+🆘 TROUBLESHOOTING:
+═══════════════════════════════════════════════════════════════════════════════
+
+Problem: "Page not found" when accessing http://localhost/parking/
+
+Solution:
+    ✓ Check that Apache is running in XAMPP Control Panel
+    ✓ Verify files are in C:\xampp\htdocs\parking\
+    ✓ Make sure index.php exists
+    ✓ Check browser address bar has: http://localhost/parking/
+
+
+Problem: "Login fails"
+
+Solution:
+    ✓ Use exact credentials: admin / admin123
+    ✓ Check PHP sessions are enabled (usually default)
+    ✓ Clear browser cookies
+
+
+Problem: "Slots don't update"
+
+Solution:
+    ✓ Check API endpoint: http://localhost/parking/api.php?action=get_slots
+    ✓ Verify slots.ini file has write permissions
+    ✓ Check ESP8266 is sending correct URL
+
+
+Problem: "Can't see style or buttons"
+
+Solution:
+    ✓ Refresh browser (Ctrl+F5 for hard refresh)
+    ✓ Check css/style.css exists in parking folder
+    ✓ Check browser console for errors (F12)
+
+
+✅ NEXT STEPS:
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Copy all files to C:\xampp\htdocs\parking\
+2. Test at http://localhost/parking/
+3. I'll provide updated ESP8266 code to work with this system
+4. When ready, deploy to infinityfree.net
+5. Update ESP8266 with your domain
+
+
+📞 NEED HELP?
+═══════════════════════════════════════════════════════════════════════════════
+
+If something doesn't work:
+    1. Take a screenshot of the error
+    2. Tell me what you see
+    3. I'll help fix it
+
+
+═══════════════════════════════════════════════════════════════════════════════
